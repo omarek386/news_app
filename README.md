@@ -68,7 +68,8 @@ news_app/
 │   ├── sports.json                      # Sports category Lottie animation
 │   └── tech.json                        # Technology category Lottie animation
 ├── docs/
-│   └── code-review.md                   # Detailed factual code review & suggestions
+│   ├── code-review.md                   # Detailed factual code review & suggestions
+│   └── deep-review.md                   # File-by-file deep technical review & prioritized suggestions
 ├── lib/
 │   ├── main.dart                        # Entry point, ScreenUtilInit & MaterialApp setup
 │   ├── Routers/
@@ -100,7 +101,11 @@ news_app/
 │           ├── loading_data.dart        # Skeletonizer loading list placeholder
 │           └── title_image.dart         # Rounded article header image
 ├── test/
-│   └── widget_test.dart                 # Default Flutter widget test template
+│   ├── fixtures/news_fixtures.dart      # Offline JSON fixtures & HTTP/Dio fakes
+│   ├── models/models_test.dart          # Source, Article, News parsing & edge-case tests
+│   ├── services/news_service_test.dart  # NewsService tests with fake Dio adapter
+│   ├── logic/news_cubit_test.dart       # NewsCubit state-transition & offline error tests
+│   └── widget_test.dart                 # Widget smoke, navigation & date-formatting tests
 ├── android/ ios/ web/ linux/ macos/ windows/
 ├── analysis_options.yaml                # Flutter lints configuration
 └── pubspec.yaml                         # Dependencies & asset manifest
@@ -159,11 +164,17 @@ news_app/
    flutter analyze
    ```
 
+6. **Run the offline test suite** *(no live network or API key required)*
+
+   ```bash
+   flutter test
+   ```
+
 ---
 
-## 🔍 Code Review Notes
+## 🔍 Code Review Notes & Tests
 
-A concise, factual summary based on inspecting the repository codebase (full file-by-file details and suggestions are documented in [`docs/code-review.md`](docs/code-review.md)):
+A concise, factual summary based on inspecting the repository codebase (full details are documented in [`docs/code-review.md`](docs/code-review.md) and [`docs/deep-review.md`](docs/deep-review.md)):
 
 ### ✅ Strengths
 - **Layered structure**: Clear separation across `models/`, `services/`, `logic/`, `presentation/`, `Routers/`, `extensions/`, and `themes/`.
@@ -184,7 +195,7 @@ A concise, factual summary based on inspecting the repository codebase (full fil
 - Trigger initial news loading during Cubit creation/initialization rather than inside `BlocBuilder.builder`, and guard delayed navigation in `SplashScreen` with `if (!mounted) return;`.
 - Parse `publishedAt` safely (e.g., `DateTime.tryParse`), add a retry control to `NewsError`, add `INTERNET` permission to the main Android manifest, and replace `test/widget_test.dart` with tests covering `NewsCubit` and the real screens.
 
-👉 See [`docs/code-review.md`](docs/code-review.md) for the complete review notes.
+👉 See [`docs/code-review.md`](docs/code-review.md) for the summary review notes, [`docs/deep-review.md`](docs/deep-review.md) for the file-by-file deep technical review, and the offline test suite in [`test/models/models_test.dart`](test/models/models_test.dart), [`test/services/news_service_test.dart`](test/services/news_service_test.dart), [`test/logic/news_cubit_test.dart`](test/logic/news_cubit_test.dart), and [`test/widget_test.dart`](test/widget_test.dart).
 
 ---
 
