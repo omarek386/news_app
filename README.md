@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:21384A,55:396685,100:79ADAD&height=210&section=header&text=Newsify&fontSize=56&fontColor=FFFFFF&fontAlignY=38&desc=Flutter%20News%20Application%20%E2%80%A2%20BLoC%20%2F%20Cubit%20%26%20NewsAPI&descAlignY=60&descSize=16" alt="Newsify Header Banner" width="100%" />
+  <img src="assets/banner.svg" alt="Newsify Header Banner" width="100%" />
 </p>
 
 <p align="center">
@@ -213,5 +213,5 @@ A concise, factual summary based on inspecting the repository codebase (full fil
 - **Email:** [omar@omarkhalifa.me](mailto:omar@omarkhalifa.me)
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:79ADAD,45:396685,100:21384A&height=120&section=footer" alt="Newsify Footer Banner" width="100%" />
+  <img src="assets/footer.svg" alt="Newsify Footer Banner" width="100%" />
 </p>
